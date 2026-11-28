@@ -19,9 +19,9 @@
 ## Descrição do Problema
 
 Este projeto é uma API REST para gerenciar partidas de um campeonato de futebol.
-A API permite cadastrar jogos com informações como times, placar, data, local e status da partida.
-É possível listar, criar, atualizar e remover jogos, além de filtrar por status
-e executar ações como finalizar uma partida com regras de negócio.
+A API permite cadastrar jogadores com informações como nome, posição, time, idade e status.
+É possível listar, criar, atualizar e remover jogadores, além de filtrar por atributos
+e executar ações com regras de negócio.
 
 ---
 
@@ -75,7 +75,7 @@ campeonato-futebol-trilhas/
 │   ├── urls.py
 │   ├── wsgi.py
 │   └── asgi.py
-├── jogos/                   # App principal (a ser implementado)
+├── jogadores/               # App principal (a ser implementado)
 │   ├── __init__.py
 │   ├── admin.py
 │   ├── apps.py
