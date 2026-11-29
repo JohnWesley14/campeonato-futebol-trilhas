@@ -18,5 +18,7 @@ class Jogador(models.Model):
 
     class Meta:
         ordering = ["nome"]
+        verbose_name = "Jogador"
+        verbose_name_plural = "Jogadores"
     def __str__(self):
         return f"{self.nome} ({self.time})"
