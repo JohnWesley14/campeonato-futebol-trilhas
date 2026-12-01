@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from models import Jogador
+from .models import Jogador
 
 class JogadorSerializer(serializers.ModelSerializer):
     class Meta:
