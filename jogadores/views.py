@@ -25,6 +25,10 @@ class JogadoresViewSet(viewsets.ModelViewSet):
         if gols:
             qs = qs.filter(gols__gte=gols)
 
+        posicao = self.request.query_params.get("posicao")
+        if posicao:
+            qs = qs.filter(posicao__iexact=posicao)
+
         return qs
 
     @action(detail=True, methods=['post'])
@@ -43,3 +47,14 @@ class JogadoresViewSet(viewsets.ModelViewSet):
         jogador.save()
         return Response({'cartoes_amarelos': jogador.cartoes_amarelos})
 
+@api_view(['GET'])
+def resumo_jogadores(request):
+    qs = Jogador.objects.all()
+    total = qs.count()
+
+    return Response({
+        'total':          total,
+        'media_gols':     qs.aggregate(Avg('gols'))['gols__avg'],
+        'total_gols':     qs.aggregate(Count('gols'))['gols__count'],
+        'por_posicao':    list(qs.values('posicao').annotate(qtd=Count('id'))),
+    })
