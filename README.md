@@ -63,6 +63,7 @@ python manage.py runserver
 A API estará disponível em `http://127.0.0.1:8000/api/`  
 O painel admin estará em `http://127.0.0.1:8000/admin/`
 
+## Tabela de Endpoints
 --- 
 | Verbo | Rota | Descrição | Status |
 | :--- | :--- | :--- | :--- |
@@ -74,6 +75,8 @@ O painel admin estará em `http://127.0.0.1:8000/admin/`
 | `DELETE` | `/api/jogadores/{id}/` | Remove um jogador do sistema. | `204` |
 | `POST` | `/api/jogadores/{id}/cartao_amarelo/` | Adiciona 1 cartão amarelo ao jogador. | `200` |
 | `GET` | `/api/jogadores/resumo/` | Retorna estatísticas gerais dos jogadores. | `200` |
+
+--- 
 
 ## Estrutura do Projeto
 
