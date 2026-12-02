@@ -77,6 +77,199 @@ O painel admin estará em `http://127.0.0.1:8000/admin/`
 | `GET` | `/api/jogadores/resumo/` | Retorna estatísticas gerais dos jogadores. | `200` |
 
 --- 
+## Exemplos de Requisição e Resposta
+
+### 1. Listar Jogadores (`GET /api/jogadores/`)
+
+**Requisição:**
+```http
+GET /api/jogadores/
+```
+
+**Resposta (`200 OK`):**
+```json
+[
+  {
+    "id": 1,
+    "nome": "Carlos Silva",
+    "time": "Flamengo",
+    "posicao": "atacante",
+    "numero_camisa": 9,
+    "gols": 5,
+    "cartoes_amarelos": 1,
+    "suspenso": false,
+    "criado_em": "2026-11-29T22:30:00-03:00"
+  }
+]
+```
+
+### 2. Criar Jogador (`POST /api/jogadores/`)
+
+**Requisição:**
+```http
+POST /api/jogadores/
+```
+```json
+{
+  "nome": "Marcos Rocha",
+  "time": "Palmeiras",
+  "posicao": "zagueiro",
+  "numero_camisa": 2,
+  "gols": 0,
+  "cartoes_amarelos": 0,
+  "suspenso": false
+}
+```
+
+**Resposta (`201 Created`):**
+```json
+{
+  "id": 2,
+  "nome": "Marcos Rocha",
+  "time": "Palmeiras",
+  "posicao": "zagueiro",
+  "numero_camisa": 2,
+  "gols": 0,
+  "cartoes_amarelos": 0,
+  "suspenso": false,
+  "criado_em": "2026-11-29T23:00:00-03:00"
+}
+```
+
+### 3. Detalhar Jogador (`GET /api/jogadores/{id}/`)
+
+**Requisição:**
+```http
+GET /api/jogadores/1/
+```
+
+**Resposta (`200 OK`):**
+```json
+{
+  "id": 1,
+  "nome": "Carlos Silva",
+  "time": "Flamengo",
+  "posicao": "atacante",
+  "numero_camisa": 9,
+  "gols": 5,
+  "cartoes_amarelos": 1,
+  "suspenso": false,
+  "criado_em": "2026-11-29T22:30:00-03:00"
+}
+```
+
+### 4. Substituir Jogador (`PUT /api/jogadores/{id}/`)
+
+**Requisição:**
+```http
+PUT /api/jogadores/1/
+```
+```json
+{
+  "nome": "Carlos Silva",
+  "time": "Flamengo",
+  "posicao": "atacante",
+  "numero_camisa": 9,
+  "gols": 6,
+  "cartoes_amarelos": 1,
+  "suspenso": false
+}
+```
+
+**Resposta (`200 OK`):**
+```json
+{
+  "id": 1,
+  "nome": "Carlos Silva",
+  "time": "Flamengo",
+  "posicao": "atacante",
+  "numero_camisa": 9,
+  "gols": 6,
+  "cartoes_amarelos": 1,
+  "suspenso": false,
+  "criado_em": "2026-11-29T22:30:00-03:00"
+}
+```
+
+### 5. Atualizar Parcialmente (`PATCH /api/jogadores/{id}/`)
+
+**Requisição:**
+```http
+PATCH /api/jogadores/1/
+```
+```json
+{
+  "gols": 7
+}
+```
+
+**Resposta (`200 OK`):**
+```json
+{
+  "id": 1,
+  "nome": "Carlos Silva",
+  "time": "Flamengo",
+  "posicao": "atacante",
+  "numero_camisa": 9,
+  "gols": 7,
+  "cartoes_amarelos": 1,
+  "suspenso": false,
+  "criado_em": "2026-11-29T22:30:00-03:00"
+}
+```
+
+### 6. Remover Jogador (`DELETE /api/jogadores/{id}/`)
+
+**Requisição:**
+```http
+DELETE /api/jogadores/1/
+```
+
+**Resposta (`204 No Content`):**
+```json
+{}
+```
+*(Sem conteúdo no corpo da resposta)*
+
+### 7. Ação Extra - Cartão Amarelo (`POST /api/jogadores/{id}/cartao_amarelo/`)
+
+**Requisição:**
+```http
+POST /api/jogadores/2/cartao_amarelo/
+```
+
+**Resposta (`200 OK`):**
+```json
+{
+  "cartoes_amarelos": 1
+}
+```
+
+### 8. Rota Auxiliar - Resumo (`GET /api/jogadores/resumo/`)
+
+**Requisição:**
+```http
+GET /api/jogadores/resumo/
+```
+
+**Resposta (`200 OK`):**
+```json
+{
+  "total": 2,
+  "media_gols": 3.5,
+  "total_gols": 2,
+  "por_posicao": [
+    {
+      "posicao": "atacante",
+      "qtd": 1
+    },
+    {
+      "posicao": "zagueiro",
+      "qtd": 1
+    }
+  ]
+}
+```
 
 ## Estrutura do Projeto
 
