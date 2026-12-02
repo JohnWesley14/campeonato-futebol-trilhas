@@ -32,19 +32,20 @@ class JogadoresViewSet(viewsets.ModelViewSet):
         return qs
 
     @action(detail=True, methods=['post'])
-    def cartoes_amarelos(self, request, pk=None):
+    def cartao_amarelo(self, request, pk=None):
         jogador = self.get_object()
 
         if jogador.suspenso:
             return Response({'error': 'O jogador está suspenso e não pode receber mais cartões amarelos.'}, status=400)
 
+        jogador.cartoes_amarelos += 1
+        jogador.save()
+
         if jogador.cartoes_amarelos >= 3:
             jogador.suspenso = True
             jogador.save()
-            return Response({'error': 'O jogador recebeu 3 cartões amarelos e está suspenso.'}, status=400)
-
-        jogador.cartoes_amarelos += 1
-        jogador.save()
+            return Response({'message': 'O jogador recebeu 3 cartões amarelos e está suspenso.'}, status=400)
+        
         return Response({'cartoes_amarelos': jogador.cartoes_amarelos})
 
 @api_view(['GET'])
