@@ -63,7 +63,17 @@ python manage.py runserver
 A API estará disponível em `http://127.0.0.1:8000/api/`  
 O painel admin estará em `http://127.0.0.1:8000/admin/`
 
----
+--- 
+| Verbo | Rota | Descrição | Status |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/jogadores/` | Lista todos os jogadores cadastrados. | `200` |
+| `POST` | `/api/jogadores/` | Cadastra um novo jogador no sistema. | `201` |
+| `GET` | `/api/jogadores/{id}/` | Retorna os detalhes de um jogador específico. | `200` |
+| `PUT` | `/api/jogadores/{id}/` | Substituição completa de um jogador. | `200` |
+| `PATCH` | `/api/jogadores/{id}/` | Atualização parcial de um jogador. | `200` |
+| `DELETE` | `/api/jogadores/{id}/` | Remove um jogador do sistema. | `204` |
+| `POST` | `/api/jogadores/{id}/cartao_amarelo/` | Adiciona 1 cartão amarelo ao jogador. | `200` |
+| `GET` | `/api/jogadores/resumo/` | Retorna estatísticas gerais dos jogadores. | `200` |
 
 ## Estrutura do Projeto
 
