@@ -8,11 +8,11 @@
 ### Integrantes
 | Nome | Papel |
 |------|-------|
-| (Nome do Líder) | Líder / Integrador |
-| (Nome) | Modelagem |
-| (Nome) | API |
-| (Nome) | Qualidade |
-| (Nome) | Documentação |
+| (John Wesley Rabelo Vaz) | Líder |
+| (Brendo Henry Raiol Fernandes) | Modelagem |
+| (Carlos Eduardo do Nascimento Costa) | API |
+| (Júlia Vitória da Silva Melo) | Qualidade |
+| (Italo da Silva Soares Santos) | Documentação |
 
 ---
 
