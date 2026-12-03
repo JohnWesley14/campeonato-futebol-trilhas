@@ -270,6 +270,21 @@ GET /api/jogadores/resumo/
   ]
 }
 ```
+## 🧪 Prints dos Testes (Thunder Client)
+
+Abaixo estão as evidências dos testes realizados no **Thunder Client**:
+
+### 1. Listar Jogadores (`GET /api/jogadores/`)
+![Listar Jogadores](fotos/Listar%20Jogadores%20(GET).jpeg)
+
+### 2. Cadastrar Jogador (`POST /api/jogadores/`)
+![Cadastrar Jogador](fotos/Cadastrar%20jogador%20(POST).jpeg)
+
+### 3. Erro de Validação (`POST /api/jogadores/`)
+![Erro de Validação](fotos/Erro%20de%20Validação%20(POST%20inválido-400).jpeg)
+
+### 4. ID Inexistente (`GET /api/jogadores/{id}/`)
+![ID Inexistente](fotos/ID%20inexistente%20(GET-400).jpeg)
 
 ## Estrutura do Projeto
 
