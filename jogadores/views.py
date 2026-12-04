@@ -23,7 +23,7 @@ class JogadoresViewSet(viewsets.ModelViewSet):
 
         gols = self.request.query_params.get("gols")
         if gols:
-            qs = qs.filter(gols__gte=gols)
+            qs = qs.filter(gols=gols)
 
         posicao = self.request.query_params.get("posicao")
         if posicao:
