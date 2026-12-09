@@ -3,7 +3,7 @@ from django.db import models
 class Time(models.Model):
     nome = models.CharField(max_length = 80, unique = True)
     cidade = models.CharField(max_length = 80)
-    fundacao_ano = models.PositiveIntegerField()
+    fundacao_ano = models.PositiveIntegerField(verbose_name = "Ano de fundação")
     cor_principal = models.CharField(max_length = 20)
 
     class Meta:
@@ -24,10 +24,10 @@ class Jogador(models.Model):
     ]
     nome = models.CharField(max_length = 100)
     time = models.ForeignKey(Time, on_delete = models.PROTECT, related_name = "jogadores")
-    posicao = models.CharField(max_length = 20, choices = POSICOES)
-    numero_camisa = models.IntegerField()
+    posicao = models.CharField(max_length = 20, choices = POSICOES, verbose_name = "Posição")
+    numero_camisa = models.IntegerField(verbose_name = "Número da camisa")
     gols = models.IntegerField(default = 0)
-    cartoes_amarelos = models.IntegerField(default = 0)
+    cartoes_amarelos = models.IntegerField(default = 0, verbose_name = "Cartões amarelos")
     suspenso = models.BooleanField(default = 0)
     criado_em = models.DateTimeField(auto_now_add = True)
 
@@ -43,7 +43,7 @@ class Partida(models.Model):
         ("agendada", "Agendada"),
         ("finalizada", "Finalizada"),
     ]
-    data_hora = models.DateTimeField()
+    data_hora = models.DateTimeField(verbose_name = "Data e hora")
     local = models.CharField(max_length = 100)
     rodada = models.PositiveIntegerField()
     status = models.CharField(max_length = 20, choices = STATUS, default = "agendada")
@@ -79,7 +79,7 @@ class Gol(models.Model):
     minuto = models.PositiveIntegerField()
     tipo = models.CharField(max_length = 20, choices = TIPOS)
     tempo = models.CharField(max_length = 20, choices = TEMPOS)
-    observacao = models.CharField(max_length = 150, blank = True)
+    observacao = models.CharField(max_length = 150, blank = True, verbose_name = "Observação")
     jogador = models.ForeignKey(Jogador, on_delete = models.PROTECT, related_name = "gols_marcados")
     partida = models.ForeignKey(Partida, on_delete = models.CASCADE, related_name = "gols")
 
