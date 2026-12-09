@@ -1,5 +1,20 @@
 from django.db import models
 
+class Time(models.Model):
+    nome = models.CharField(max_length = 80, unique = True)
+    cidade = models.CharField(max_length = 80)
+    fundacao_ano = models.PositiveIntegerField()
+    cor_principal = models.CharField(max_length = 20)
+
+    class Meta:
+        ordering = ["nome"]
+        verbose_name = "Time"
+        verbose_name_plural = "Times"
+
+    def __str__(self):
+        return self.nome
+
+    
 class Jogador(models.Model):
     POSICOES = [
         ("goleiro", "Goleiro"),
