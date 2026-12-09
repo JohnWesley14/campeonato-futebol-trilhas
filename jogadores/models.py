@@ -37,3 +37,56 @@ class Jogador(models.Model):
         verbose_name_plural = "Jogadores"
     def __str__(self):
         return f"{self.nome} ({self.time})"
+
+class Partida(models.Model):
+    STATUS = [
+        ("agendada", "Agendada"),
+        ("finalizada", "Finalizada"),
+    ]
+    data_hora = models.DateTimeField()
+    local = models.CharField(max_length = 100)
+    rodada = models.PositiveIntegerField()
+    status = models.CharField(max_length = 20, choices = STATUS, default = "agendada")
+    mandante = models.ForeignKey(Time, on_delete = models.PROTECT, related_name = "partidas_mandante")
+    visitante = models.ForeignKey(Time, on_delete = models.PROTECT, related_name = "partidas_visitante")
+
+    class Meta:
+        ordering = ["-data_hora"]
+        verbose_name = "Partida"
+        verbose_name_plural = "Partidas"
+        constraints = [
+            models.UniqueConstraint(
+                fields = ["mandante", "visitante", "rodada"],
+                name = "partida_unica_por_rodada",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.mandante} x {self.visitante} (rodada {self.rodada})"
+
+
+class Gol(models.Model):
+    TIPOS = [
+        ("normal", "Normal"),
+        ("penalti", "Penalti"),
+        ("falta", "Falta"),
+        ("contra", "Contra"),
+    ]
+    TEMPOS = [
+        ("primeiro", "Primeiro tempo"),
+        ("segundo", "Segundo tempo"),
+    ]
+    minuto = models.PositiveIntegerField()
+    tipo = models.CharField(max_length = 20, choices = TIPOS)
+    tempo = models.CharField(max_length = 20, choices = TEMPOS)
+    observacao = models.CharField(max_length = 150, blank = True)
+    jogador = models.ForeignKey(Jogador, on_delete = models.PROTECT, related_name = "gols_marcados")
+    partida = models.ForeignKey(Partida, on_delete = models.CASCADE, related_name = "gols")
+
+    class Meta:
+        ordering = ["partida", "minuto"]
+        verbose_name = "Gol"
+        verbose_name_plural = "Gols"
+
+    def __str__(self):
+        return f"{self.jogador} aos {self.minuto} min ({self.partida})"
