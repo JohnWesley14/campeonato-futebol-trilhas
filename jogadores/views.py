@@ -1,3 +1,5 @@
+from django.http import Http404
+from django.db.models.deletion import ProtectedError
 from rest_framework import viewsets
 from rest_framework.response import Response
 from rest_framework.decorators import action, api_view
@@ -5,12 +7,34 @@ from .models import Gol, Jogador, Partida, Time
 from .serializers import GolSerializer, JogadorSerializer, PartidaSerializer, TimeSerializer
 from django.db.models import Avg, Count
 
-class TimesViewSet(viewsets.ModelViewSet):
+
+class ProtectedDeleteModelViewSet(viewsets.ModelViewSet):
+    def destroy(self, request, *args, **kwargs):
+        try:
+            instance = self.get_object()
+        except Http404:
+            return Response(
+                {"detail": "O registro solicitado não existe."},
+                status=400,
+            )
+
+        try:
+            self.perform_destroy(instance)
+        except ProtectedError:
+            return Response(
+                {"detail": "Não é possível excluir este registro porque existem registros relacionados."},
+                status=409,
+            )
+
+        return Response(status=204)
+
+
+class TimesViewSet(ProtectedDeleteModelViewSet):
     queryset = Time.objects.all()
     serializer_class = TimeSerializer
 
 
-class JogadoresViewSet(viewsets.ModelViewSet):
+class JogadoresViewSet(ProtectedDeleteModelViewSet):
 
     queryset = Jogador.objects.all()
     serializer_class = JogadorSerializer
