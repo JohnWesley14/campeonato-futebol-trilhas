@@ -1,7 +1,15 @@
 from rest_framework import serializers
-from .models import Jogador
+from .models import Jogador, Time
 
 class JogadorSerializer(serializers.ModelSerializer):
+    time = serializers.PrimaryKeyRelatedField(
+        queryset=Time.objects.all(),
+        error_messages={
+            "does_not_exist": "O time informado não existe.",
+            "incorrect_type": "Informe um ID de time válido.",
+        },
+    )
+
     class Meta:
         model = Jogador
         fields = ["id", "nome", "time", "posicao", "numero_camisa", "gols", "cartoes_amarelos", "suspenso", "criado_em"]
@@ -12,12 +20,6 @@ class JogadorSerializer(serializers.ModelSerializer):
         if len(nome) < 2:
             raise serializers.ValidationError("O nome do jogador deve ter pelo menos 2 caracteres.")
         return nome
-
-    def validate_time(self, value):
-        time = value.strip()
-        if len(time) < 2:
-            raise serializers.ValidationError("O nome do time deve ter pelo menos 2 caracteres.")
-        return time
 
     def validate_numero_camisa(self, value):
         if value < 1 or value > 99:
