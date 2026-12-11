@@ -1,9 +1,14 @@
 from rest_framework import viewsets
 from rest_framework.response import Response
 from rest_framework.decorators import action, api_view
-from .models import Jogador
-from .serializers import JogadorSerializer
+from .models import Gol, Jogador, Partida, Time
+from .serializers import GolSerializer, JogadorSerializer, PartidaSerializer, TimeSerializer
 from django.db.models import Avg, Count
+
+class TimesViewSet(viewsets.ModelViewSet):
+    queryset = Time.objects.all()
+    serializer_class = TimeSerializer
+
 
 class JogadoresViewSet(viewsets.ModelViewSet):
 
@@ -47,6 +52,17 @@ class JogadoresViewSet(viewsets.ModelViewSet):
             return Response({'message': 'O jogador recebeu 3 cartões amarelos e está suspenso.'}, status=400)
         
         return Response({'cartoes_amarelos': jogador.cartoes_amarelos})
+
+
+class PartidasViewSet(viewsets.ModelViewSet):
+    queryset = Partida.objects.all()
+    serializer_class = PartidaSerializer
+
+
+class GolsViewSet(viewsets.ModelViewSet):
+    queryset = Gol.objects.all()
+    serializer_class = GolSerializer
+
 
 @api_view(['GET'])
 def resumo_jogadores(request):
