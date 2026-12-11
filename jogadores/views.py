@@ -24,7 +24,7 @@ class JogadoresViewSet(viewsets.ModelViewSet):
 
         time = self.request.query_params.get("time")
         if time:
-            qs = qs.filter(time__icontains=time)
+            qs = qs.filter(time_id=time)
 
         gols = self.request.query_params.get("gols")
         if gols:
