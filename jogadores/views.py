@@ -15,7 +15,7 @@ class ProtectedDeleteModelViewSet(viewsets.ModelViewSet):
         except Http404:
             return Response(
                 {"detail": "O registro solicitado não existe."},
-                status=400,
+                status=404,
             )
 
         try:
