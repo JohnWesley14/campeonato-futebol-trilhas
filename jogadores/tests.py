@@ -5,8 +5,8 @@ Como rodar:
     python manage.py test
 
 Convencoes deste arquivo:
-- Cada teste tem um codigo (CT-xx) no nome, o mesmo usado no evidencias_qa.md.
-- Os testes marcados com @expectedFailure cobrem bugs mapeados.
+- Cada teste tem um codigo (CT-xx) no nome, o mesmo usado no evidencias_qa.md
+- Os testes marcados com @expectedFailure cobrem bugs mapeados
 """
 from unittest import expectedFailure
 
