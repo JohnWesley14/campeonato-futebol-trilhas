@@ -45,6 +45,6 @@
 
 * **Validação de FK (`POST /api/jogadores/` com `time: 999999`):** Retornou `400 Bad Request` com `{"time":["O time informado não existe."]}`.
 * **Integridade Referencial (`DELETE /api/times/3/` e `DELETE /api/jogadores/2/`):** Retornou `409 Conflict` com `{"detail":"Não é possível excluir este registro porque existem registros relacionados."}`. Após excluir os registros dependentes na ordem correta, todas as remoções retornaram `204 No Content`.
-* **Bug 01 — Erro interno ao filtrar por texto em campo numérico (`GET /api/jogadores/?time=abc` e `?gols=abc`):** A API retornou `500 Internal Server Error` (página de traceback HTML do Django em `JogadoresViewSet.dispatch`) por falta de tratamento de `ValueError` na conversão para inteiro, quando o esperado seria `400 Bad Request`.
+* **Bug 01 — Erro interno ao filtrar por texto em campo numérico (`GET /api/jogadores/?time=abc` e `?gols=abc`):** A API retornou `500 Internal Server Error` (página de traceback HTML do Django em `JogadoresViewSet.dispatch`) por falta de tratamento de `ValueError` na conversão para inteiro, quando o esperado seria o erro `400 Bad Request`.
 * **Bug 02 — Duplicidade de gol permitida (`POST /api/gols/`):** Ao reenviar o mesmo payload de gol (`jogador: 2`, `partida: 2`, `minuto: 23`, `tempo: "primeiro"`), a API criou um segundo registro (`id: 3`) com status `201 Created` sem bloquear o lançamento duplicado.
 * **Limpeza da Base:** Após executar o script de limpeza de registros `QA`, a consulta `GET /api/times/` retornou `200 OK` com `[]` (**Base limpa**).
