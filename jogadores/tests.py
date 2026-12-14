@@ -1,10 +1,9 @@
 """
 Testes automatizados da API (Entrega 2) - QA
 
-Como rodar:
-    python manage.py test
+# Como rodar: python manage.py test
 
-Convencoes deste arquivo:
+Notas:
 - Cada teste tem um codigo (CT-xx) no nome, o mesmo usado no evidencias_qa.md
 - Os testes marcados com @expectedFailure cobrem bugs mapeados
 """
