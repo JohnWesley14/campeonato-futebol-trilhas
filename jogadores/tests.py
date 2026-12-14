@@ -1,16 +1,12 @@
 """
-Testes automatizados da API (Entrega 2) - papel de Qualidade.
+Testes automatizados da API (Entrega 2) - QA
 
 Como rodar:
     python manage.py test
 
 Convencoes deste arquivo:
 - Cada teste tem um codigo (CT-xx) no nome, o mesmo usado no evidencias_qa.md.
-- Os testes marcados com @expectedFailure descrevem o comportamento CORRETO,
-  mas hoje a API ainda nao faz isso (bug encontrado pelo QA). Eles aparecem
-  como "expected failures" e nao deixam a suite vermelha. Quando o responsavel
-  pela API corrigir o bug, o teste passa a dar "unexpected success": basta
-  remover o decorador @expectedFailure daquele teste.
+- Os testes marcados com @expectedFailure cobrem bugs mapeados.
 """
 from unittest import expectedFailure
 
