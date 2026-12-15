@@ -145,11 +145,11 @@ erDiagram
 
 ## Banco de Dados (DBeaver)
 
-### Tabelas criadas
-![Tabelas no DBeaver](docs/dbeaver_tabelas.png)
+Tabelas criadas no MySQL e diagrama gerado pelo DBeaver (View Diagram).
 
-### Diagrama (View Diagram)
-![Diagrama no DBeaver](docs/dbeaver_diagrama.png)
+![Banco de dados no DBeaver - imagem 1](fotos/Conjunto.jpeg)
+
+![Banco de dados no DBeaver - imagem 2](fotos/Pre_fluxo.jpeg)
 
 ---
 
@@ -529,8 +529,8 @@ campeonato-futebol-trilhas/
 │   ├── serializers.py
 │   ├── urls.py
 │   └── views.py
-├── docs/                # Prints do DBeaver
-├── fotos/               # Prints dos testes
+├── docs/                # Diagrama ER e tabela das entidades
+├── fotos/               # Prints dos testes e do DBeaver
 ├── .env.example
 ├── docker-compose.yml
 ├── .gitignore
