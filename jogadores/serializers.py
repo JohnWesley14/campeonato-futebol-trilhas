@@ -1,3 +1,4 @@
+from django.utils import timezone
 from rest_framework import serializers
 from .models import Gol, Jogador, Partida, Time
 
@@ -69,6 +70,20 @@ class PartidaSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ["id"]
 
+    def validate(self, attrs):
+        mandante = attrs.get("mandante", getattr(self.instance, "mandante", None))
+        visitante = attrs.get("visitante", getattr(self.instance, "visitante", None))
+        data_hora = attrs.get("data_hora", getattr(self.instance, "data_hora", None))
+        status = attrs.get("status", getattr(self.instance, "status", "agendada"))
+
+        if mandante and visitante and mandante == visitante:
+            raise serializers.ValidationError("O time mandante e o visitante devem ser diferentes.")
+
+        if status == "agendada" and data_hora and data_hora < timezone.now():
+            raise serializers.ValidationError("Não é possível criar ou agendar uma partida com data no passado.")
+
+        return attrs
+
 
 class GolSerializer(serializers.ModelSerializer):
     jogador = serializers.PrimaryKeyRelatedField(
@@ -98,3 +113,12 @@ class GolSerializer(serializers.ModelSerializer):
             "partida",
         ]
         read_only_fields = ["id"]
+
+    def validate(self, attrs):
+        jogador = attrs.get("jogador", getattr(self.instance, "jogador", None))
+        partida = attrs.get("partida", getattr(self.instance, "partida", None))
+
+        if jogador and partida and jogador.time_id not in (partida.mandante_id, partida.visitante_id):
+            raise serializers.ValidationError("O jogador informado não pertence a nenhum dos times desta partida.")
+
+        return attrs
